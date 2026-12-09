@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-214950-0E9D-ConsiglioApollaroWiesniakXMemsCssShapeLowBranch",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 2$ be an integer, $N=2^{n-1}$, and $\\gamma\\in\\mathbb C$ satisfy $|\\gamma|\\le 1/(N+1)$. Index matrices by $x\\in\\{0,1\\}^n$ in binary order, with the first qubit most significant. Write $0^n$ and $1^n$ for the all-zero and all-one words.\n\nThe low-branch maximally entangled mixed X-state $\\rho=\\widetilde X_n(\\gamma)$ of (A1)–(A2) has diagonal entries $1/(N+1)$ at all words with first bit zero and at $1^n$, and zero at the other words. Its entries at $(0^n,1^n)$ and $(1^n,0^n)$ are $\\gamma$ and $\\bar\\gamma$, respectively, and all other off-diagonal entries are zero.\n\nWrite $S_n(a,b,d)$ for the proposed form (A11). Its diagonal entries at $0^n$ and $1^n$ are $a/2$, at every other word with first bit zero are $b/(N-1)$, and at every other word with first bit one are $(1-a-b)/(N-1)$. Its two opposite-corner entries are $d$ and $\\bar d$, and all other off-diagonal entries are zero. The parameters satisfy\n$$\n0\\le a\\le 1,\\qquad 0\\le b\\le 1,\\qquad a+b\\le 1,\\qquad |d|\\le a/2.\n$$\n\nA fully separable state is a finite convex mixture of tensor products of $n$ one-qubit density matrices (positive semidefinite Hermitian matrices of trace one). Set $D(\\rho,\\sigma)=\\operatorname{Tr}((\\rho-\\sigma)^2)$ on density matrices, the squared Hilbert–Schmidt distance of (1).\n\nIs it true that for every such $n$ and $\\gamma$ there exist real $a,b$ and complex $d$ obeying these restrictions such that $\\sigma=S_n(a,b,d)$ is fully separable and the following inequality holds for every fully separable state $\\tau$?\n\n$$\nD(\\rho,\\sigma)\\le D(\\rho,\\tau)\n$$\n\nThis is the low-branch restriction of the conjecture in Appendix A.3, equation (A11).",
+          "title": "Consiglio–Apollaro–Wieśniak’s closest separable state conjecture for low-branch X-MEMS",
+          "value": "The conjecture would reduce the global optimization over fully separable n-qubit states to a small family parametrized by two real numbers and one complex number. Its validity governs whether the restricted optimization computes the actual closest fully separable state on the low branch."
+        },
+        "zh": {
+          "statement": "设整数 $n\\ge 2$，$N=2^{n-1}$，复数 $\\gamma\\in\\mathbb C$ 满足 $|\\gamma|\\le 1/(N+1)$。矩阵的行列按二进制顺序用 $x\\in\\{0,1\\}^n$ 编号，第一量子位为最高位。以 $0^n$ 和 $1^n$ 表示全零和全一比特串。\n\n式 (A1)–(A2) 的低分支最大纠缠混合 X 态 $\\rho=\\widetilde X_n(\\gamma)$ 在所有第一位为零的比特串及 $1^n$ 处的对角元均为 $1/(N+1)$，其余对角元为零。位置 $(0^n,1^n)$ 和 $(1^n,0^n)$ 的矩阵元分别为 $\\gamma$ 和 $\\bar\\gamma$，其余非对角元均为零。\n\n以 $S_n(a,b,d)$ 表示式 (A11) 所猜想的形状。它在 $0^n$ 和 $1^n$ 处的对角元均为 $a/2$，其余第一位为零的比特串处为 $b/(N-1)$，其余第一位为一的比特串处为 $(1-a-b)/(N-1)$。位置 $(0^n,1^n)$ 和 $(1^n,0^n)$ 的矩阵元分别为 $d$ 和 $\\bar d$，其余非对角元均为零。参数满足\n$$\n0\\le a\\le 1,\\qquad 0\\le b\\le 1,\\qquad a+b\\le 1,\\qquad |d|\\le a/2.\n$$\n\n全可分态是 $n$ 个单量子位密度矩阵（迹为一的半正定厄米矩阵）的张量积的有限凸组合。对密度矩阵，令 $D(\\rho,\\sigma)=\\operatorname{Tr}((\\rho-\\sigma)^2)$，即式 (1) 的平方 Hilbert–Schmidt 距离。\n\n是否对每个满足上述条件的 $n$ 和 $\\gamma$，均存在满足这些限制的实数 $a,b$ 与复数 $d$，使得 $\\sigma=S_n(a,b,d)$ 是全可分态，并且对每个全可分态 $\\tau$ 均满足以下不等式？\n\n$$\nD(\\rho,\\sigma)\\le D(\\rho,\\tau)\n$$\n\n本题为附录 A 第 3 小节式 (A11) 猜想在低分支的限制。",
+          "title": "Consiglio–Apollaro–Wieśniak 关于低分支 X-MEMS 最近全可分态形状的猜想",
+          "value": "该猜想将所有 n 量子位全可分态上的整体最优化降为两个实参数和一个复参数的小规模优化。其成立与否决定低分支上的限制性优化是否能求出真正的最近全可分态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mirko Consiglio",
+          "Tony J. G. Apollaro",
+          "Marcin Wieśniak"
+        ],
+        "locator": "arXiv:2209.01430v2, Appendix A.3, p. 9, sentence immediately before Eq. (A11) and its parameter restrictions. The low branch is Eqs. (A1), (A2a)–(A2b), p. 8. Section II, p. 2, Eqs. (1)–(5), defines the distance and separability.",
+        "path": "README.md",
+        "prior_credit": "Consiglio, Apollaro and Wieśniak posed the CSS-shape conjecture in arXiv:2209.01430v2. The fixed TrureTuring declaration D5.S3.Quantum.Entanglement.GeometricMeasure.XMemsClosestSeparableShapeRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 refutes its full low-branch restriction using n = 3 and γ = 11/112. The refutation compares every fully separable matrix of the proposed shape with a strictly closer fully separable competitor.",
+        "revision": "de24aa94ff21da2294972040610fbf564c512c84",
+        "sha256": "01b9a111d468fe8f5652937ed3b215576bc85a82d1fed66a4c8774382a1fcdfa"
+      },
+      "state": "preparing",
+      "target_digest": "7064209654074196df5825375e096029ea1bcb9dddb5f8647b2a19948058ddf2"
+    }
+  }
 }
