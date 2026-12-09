@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 2 the parameter N is two. Both γ = 0 and modulus 1/(N+1) belong to the domain.",
+      "clause": "input-domain",
+      "conclusion": "Each admitted pair (n, γ) must satisfy the existence and global minimum conclusion for its own low-branch matrix.",
+      "definitions": "The parameter N is half the basis size 2^n, and the complex norm is the modulus in (A2).",
+      "dependencies": "Natural subtraction in the exponent agrees with the printed exponent because the lower bound ensures n−1 is positive.",
+      "hypotheses": "The premises require n at least two and modulus at most the common low-branch endpoint of (A2a) and (A2b).",
+      "nonvacuity": "Every n at least two admits zero and some nonzero γ, including 11/112 at n = 3.",
+      "quantifiers": "Lean universally quantifies the natural qubit count, then the complex parameter for each admitted count.",
+      "scope_and_credit": "The matrix family and cutoff are from Consiglio, Apollaro and Wieśniak, arXiv:2209.01430v2, Appendix A. This registration uses the closed low branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The corner block has eigenvalues 1/(N+1) plus or minus |γ|. The cutoff allows a zero eigenvalue and retains positivity.",
+      "clause": "low-branch-matrix",
+      "conclusion": "The diagonal cases and two directed off-diagonal cases exhaust all nonzero entries of the low-branch X-MEMS.",
+      "definitions": "All first-bit-zero words and the all-one word receive diagonal entry 1/(N+1). The upper-right and lower-left entries are γ and its conjugate.",
+      "dependencies": "Lean uses coordinate zero of Fin n for the first bit and complex star for the opposite corner.",
+      "hypotheses": "On the selected branch both functions f and g in (A2) equal 1/(N+1). The first qubit is the most significant bit.",
+      "nonvacuity": "There are N first-bit-zero words and one distinct all-one word, so the entries on the diagonal sum to one.",
+      "quantifiers": "The entry rule applies to every pair of length-n binary words for each admitted n and γ.",
+      "scope_and_credit": "The entries come from the authors’ Eq. (A1) on the common closed low branch of Eqs. (A2a) and (A2b).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 each interior class has one word, so division by N−1 gives the corresponding single population.",
+      "clause": "candidate-matrix",
+      "conclusion": "These cases give the two blocks, endpoint populations and opposite-corner entries displayed in Eq. (A11).",
+      "definitions": "The endpoint diagonal entries are a/2. The interior first-bit classes have b/(N−1) and (1−a−b)/(N−1). The corners contain d and its conjugate in upper-right then lower-left order.",
+      "dependencies": "The real diagonal values are embedded in the complex matrix, and the lower-left entry is the complex conjugate of d.",
+      "hypotheses": "The endpoint tests take precedence over the first-bit test. The lower bound on n implies N−1 is positive.",
+      "nonvacuity": "For a = 1/N, b = (N−1)/(2N), and d = 0, the matrix is maximally mixed with diagonal entries 1/(2N).",
+      "quantifiers": "For any chosen real a and b and complex d, the entry rule determines one matrix on the same binary basis.",
+      "scope_and_credit": "The authors display the same shape in Section IV Eq. (16) and Appendix A.3 Eq. (A11). Eq. (A8) gives its three-qubit specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowed equalities a+b = 1 and |d| = a/2 give a zero diagonal class and a singular corner block, respectively.",
+      "clause": "shape-parameters",
+      "conclusion": "The predicate ties the actual matrix σ by equality to the candidate matrix constructed with those admissible parameters.",
+      "definitions": "The two real parameters lie in the closed unit interval, their sum is at most one, and the modulus of d is at most a/2.",
+      "dependencies": "The parameter range guarantees positivity and trace one. Full separability of the same matrix is a separate conjunct.",
+      "hypotheses": "Moduli are nonnegative, so the displayed upper bound gives the same closed interval for |d| as in the paper.",
+      "nonvacuity": "The maximally mixed state satisfies these restrictions and is the product of maximally mixed one-qubit density matrices.",
+      "quantifiers": "The real parameters a and b and the complex parameter d are existential witnesses for the shape of σ.",
+      "scope_and_credit": "These are the density-matrix conditions below Eq. (A11). The paper discusses a zero-negativity condition later in Eq. (A12).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition admits zero weights and rank-one local densities. The empty mixture fails the requirement that the sum of the weights is one.",
+      "clause": "full-separability",
+      "conclusion": "Finite spectral decomposition expands products of mixed local densities into pure product projectors. Pure product projectors also give products of local densities.",
+      "definitions": "Each local density has positive C-star matrix order and trace one. Tensor-product entries are products of the corresponding local entries.",
+      "dependencies": "The finite spectral theorem gives the bridge to Eqs. (4)–(5). Lean encodes the tensor product by the scalar formula for its entries.",
+      "hypotheses": "The real weights are nonnegative and sum to one, and each local matrix is positive semidefinite Hermitian of trace one.",
+      "nonvacuity": "A single product of any local rank-one densities with weight one is a fully separable matrix for each admitted n.",
+      "quantifiers": "Each mixture has finitely many terms, with one local state for each term and qubit. The representation holds for all matrix entries.",
+      "scope_and_credit": "Section II takes k = n for full separability. The same feasible set is used for both the candidate and competitors in Eq. (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident states have distance zero. The equality of trace formulas also holds for rank-deficient densities.",
+      "clause": "squared-distance",
+      "conclusion": "The real-valued objective agrees with the paper’s trace of the square in Eq. (1) for every pair occurring in the target.",
+      "definitions": "For Hermitian H = ρ−σ the adjoint product H†H equals H² and its trace is real, as required by the real trace used in Lean.",
+      "dependencies": "The agreement uses Hermiticity and the real trace of the positive matrix H†H. The objective is defined without any optimization algorithm.",
+      "hypotheses": "The low-branch test matrix has conjugate corners and real diagonal. Fully separable matrices are Hermitian as mixtures of Hermitian products.",
+      "nonvacuity": "The objective is defined on each admissible pair, including products of diagonal local densities and endpoint X-MEMS.",
+      "quantifiers": "The distance compares the fixed input with each candidate and competitor on the same n-qubit system.",
+      "scope_and_credit": "Eq. (1) of the paper supplies the objective for the argmin in Eq. (3), and the trace expansion in Eq. (6) confirms the square convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak comparison allows ties, including equality at τ = σ, and applies throughout the closed low branch.",
+      "clause": "global-minimum",
+      "conclusion": "D(ρ, σ) is no greater than D(ρ, τ), giving the required direction of the global minimum comparison.",
+      "definitions": "The CSS in Eq. (3) is a minimizer over the full convex set. The manuscript makes attainment explicit by existentially quantifying σ.",
+      "dependencies": "The proposition combines the low-branch matrix, shape predicate, feasible set and distance in a single attained-minimum assertion.",
+      "hypotheses": "The witness must be in (A11) and fully separable. The comparison applies to all fully separable competitors on the same system.",
+      "nonvacuity": "Fully separable competitors exist for all admissible n. For γ = 0 the diagonal input itself is a shaped fully separable state at distance zero.",
+      "quantifiers": "For each permitted input there exists one fully separable state of the shape, and that same witness is compared with every fully separable state.",
+      "scope_and_credit": "Consiglio, Apollaro and Wieśniak posed the conjecture before (A11). TrureTuring’s later result refutes its full registered low-branch restriction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b0d388e8c742dc43c4c99c922cac2a045df3b0d44805c988671fb19964a3f964",
+  "repository": "lean4human/L4H-20261209-214950-0E9D-ConsiglioApollaroWiesniakXMemsCssShapeLowBranch",
+  "reviewer_operation": "site-review-wQnKwN9u7uKP8N2leV6jSs_M3T6Tnu0MuAhceGKEbAw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchors cover the input quantifiers, the full closed low branch of Eqs. (A1)–(A2b), the matrix entries and parameter restrictions of Eq. (A11), the k = n fully separable set of Eqs. (4)–(5), and the squared distance and argmin of Eqs. (1) and (3). The positive target requires an attained minimum and the unrestricted comparison over fully separable states. The decoded English request reproduces the frozen problem text and the Chinese translation gives the same mathematical requirements.",
+  "source_digest": "01b9a111d468fe8f5652937ed3b215576bc85a82d1fed66a4c8774382a1fcdfa",
+  "target_id": "proposition"
+}
