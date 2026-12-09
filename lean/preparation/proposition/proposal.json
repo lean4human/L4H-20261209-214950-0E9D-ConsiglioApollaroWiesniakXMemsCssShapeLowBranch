@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer, $N=2^{n-1}$, and $\\gamma\\in\\mathbb C$ satisfy $|\\gamma|\\le 1/(N+1)$.",
+      "id": "input-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ n : ℕ, 2 ≤ n → ∀ γ : ℂ,\n  ‖γ‖ ≤ 1 / ((2 : ℝ) ^ (n - 1) + 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The low-branch maximally entangled mixed X-state $\\rho=\\widetilde X_n(\\gamma)$ of (A1)–(A2) has diagonal entries $1/(N+1)$ at all words with first bit zero and at $1^n$, and zero at the other words. Its entries at $(0^n,1^n)$ and $(1^n,0^n)$ are $\\gamma$ and $\\bar\\gamma$, respectively, and all other off-diagonal entries are zero.",
+      "id": "low-branch-matrix",
+      "lean_fragment": "noncomputable def xmemsLow (n : ℕ) (γ : ℂ) : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n  fun x y => if x = y then\n    if x = (fun _ => 1) ∨ (∃ k : Fin n, k.val = 0 ∧ x k = 0) then\n      1 / ((2 : ℂ) ^ (n - 1) + 1) else 0\n    else if x = (fun _ => 0) ∧ y = (fun _ => 1) then γ\n    else if x = (fun _ => 1) ∧ y = (fun _ => 0) then star γ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S_n(a,b,d)$ for the proposed form (A11). Its diagonal entries at $0^n$ and $1^n$ are $a/2$, at every other word with first bit zero are $b/(N-1)$, and at every other word with first bit one are $(1-a-b)/(N-1)$. Its two opposite-corner entries are $d$ and $\\bar d$, and all other off-diagonal entries are zero.",
+      "id": "candidate-matrix",
+      "lean_fragment": "noncomputable def xmemsCssShape (n : ℕ) (a b : ℝ) (d : ℂ) :\n    Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n  fun x y => if x = y then\n    if x = (fun _ => 0) ∨ x = (fun _ => 1) then (a / 2 : ℝ)\n    else if ∃ k : Fin n, k.val = 0 ∧ x k = 0 then\n      (b / ((2 : ℝ) ^ (n - 1) - 1) : ℝ)\n    else ((1 - a - b) / ((2 : ℝ) ^ (n - 1) - 1) : ℝ)\n    else if x = (fun _ => 0) ∧ y = (fun _ => 1) then d\n    else if x = (fun _ => 1) ∧ y = (fun _ => 0) then star d else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n0\\le a\\le 1,\\qquad 0\\le b\\le 1,\\qquad a+b\\le 1,\\qquad |d|\\le a/2.\n$$",
+      "id": "shape-parameters",
+      "lean_fragment": "def xmemsIsCssShape {n : ℕ} (σ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : Prop :=\n  ∃ (a b : ℝ) (d : ℂ), 0 ≤ a ∧ a ≤ 1 ∧ 0 ≤ b ∧ b ≤ 1 ∧\n    a + b ≤ 1 ∧ ‖d‖ ≤ a / 2 ∧ σ = xmemsCssShape n a b d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fully separable state is a finite convex mixture of tensor products of $n$ one-qubit density matrices (positive semidefinite Hermitian matrices of trace one).",
+      "id": "full-separability",
+      "lean_fragment": "def xmemsLocalDensity :=\n  {rho : CStarMatrix (Fin 2) (Fin 2) ℂ // 0 ≤ rho ∧ Matrix.trace rho = 1}\n\n/-- Finite convex mixtures of products of one-qubit density matrices. -/\ndef xmemsFullySeparable {n : ℕ} (ρ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → Fin n → xmemsLocalDensity),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n      ∀ x y, ρ x y = ∑ j, (p j : ℂ) * ∏ v, (σ j v).val (x v) (y v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $D(\\rho,\\sigma)=\\operatorname{Tr}((\\rho-\\sigma)^2)$ on density matrices, the squared Hilbert–Schmidt distance of (1).",
+      "id": "squared-distance",
+      "lean_fragment": "noncomputable def xmemsHsSq {n : ℕ} (ρ σ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : ℝ :=\n  (Matrix.trace ((ρ - σ)ᴴ * (ρ - σ))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such $n$ and $\\gamma$ there exist real $a,b$ and complex $d$ obeying these restrictions such that $\\sigma=S_n(a,b,d)$ is fully separable and the following inequality holds for every fully separable state $\\tau$?\n\n$$\nD(\\rho,\\sigma)\\le D(\\rho,\\tau)\n$$",
+      "id": "global-minimum",
+      "lean_fragment": "  ∃ σ, xmemsFullySeparable σ ∧ xmemsIsCssShape σ ∧\n    ∀ τ, xmemsFullySeparable τ → xmemsHsSq (xmemsLow n γ) σ ≤ xmemsHsSq (xmemsLow n γ) τ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de24aa94ff21da2294972040610fbf564c512c84",
+  "reading": {
+    "en": {
+      "contribution": "The registered target defines the low-branch X-MEMS and proposed shape entrywise and states the minimum-attainment inequality over the full fully separable set.",
+      "credit": "Mirko Consiglio, Tony J. G. Apollaro and Marcin Wieśniak posed the shape conjecture in arXiv:2209.01430v2, Appendix A.3. The fixed TrureTuring declaration supplies the later low-branch refutation.",
+      "motivation": "A description of the global minimum by two real parameters and one complex parameter would reduce the optimization over all fully separable n-qubit states.",
+      "statement": "Let $n\\ge 2$ be an integer, $N=2^{n-1}$, and $\\gamma\\in\\mathbb C$ satisfy $|\\gamma|\\le 1/(N+1)$. Index matrices by $x\\in\\{0,1\\}^n$ in binary order, with the first qubit most significant. Write $0^n$ and $1^n$ for the all-zero and all-one words.\n\nThe low-branch maximally entangled mixed X-state $\\rho=\\widetilde X_n(\\gamma)$ of (A1)–(A2) has diagonal entries $1/(N+1)$ at all words with first bit zero and at $1^n$, and zero at the other words. Its entries at $(0^n,1^n)$ and $(1^n,0^n)$ are $\\gamma$ and $\\bar\\gamma$, respectively, and all other off-diagonal entries are zero.\n\nWrite $S_n(a,b,d)$ for the proposed form (A11). Its diagonal entries at $0^n$ and $1^n$ are $a/2$, at every other word with first bit zero are $b/(N-1)$, and at every other word with first bit one are $(1-a-b)/(N-1)$. Its two opposite-corner entries are $d$ and $\\bar d$, and all other off-diagonal entries are zero. The parameters satisfy\n$$\n0\\le a\\le 1,\\qquad 0\\le b\\le 1,\\qquad a+b\\le 1,\\qquad |d|\\le a/2.\n$$\n\nA fully separable state is a finite convex mixture of tensor products of $n$ one-qubit density matrices (positive semidefinite Hermitian matrices of trace one). Set $D(\\rho,\\sigma)=\\operatorname{Tr}((\\rho-\\sigma)^2)$ on density matrices, the squared Hilbert–Schmidt distance of (1).\n\nIs it true that for every such $n$ and $\\gamma$ there exist real $a,b$ and complex $d$ obeying these restrictions such that $\\sigma=S_n(a,b,d)$ is fully separable and the following inequality holds for every fully separable state $\\tau$?\n\n$$\nD(\\rho,\\sigma)\\le D(\\rho,\\tau)\n$$\n\nThis is the low-branch restriction of the conjecture in Appendix A.3, equation (A11).",
+      "title": "Consiglio–Apollaro–Wieśniak’s closest separable state conjecture for low-branch X-MEMS"
+    },
+    "zh": {
+      "contribution": "本题取闭的低分支，逐个矩阵元定义 X-MEMS 与候选形状，并要求见证态在所有全可分态上达到平方 Hilbert–Schmidt 距离的最小值。",
+      "credit": "Mirko Consiglio、Tony J. G. Apollaro 和 Marcin Wieśniak 在 arXiv:2209.01430v2 附录 A 第 3 小节提出该形状猜想。低分支的后续 Lean 否证引用 TrureTuring 的固定声明。",
+      "motivation": "如果两个实参数与一个复参数给出的矩阵族包含整体最小化态，就能将所有 n 量子位全可分态上的最优化降为小参数族上的最优化。",
+      "statement": "设整数 $n\\ge 2$，$N=2^{n-1}$，复数 $\\gamma\\in\\mathbb C$ 满足 $|\\gamma|\\le 1/(N+1)$。矩阵的行列按二进制顺序用 $x\\in\\{0,1\\}^n$ 编号，第一量子位为最高位。以 $0^n$ 和 $1^n$ 表示全零和全一比特串。\n\n式 (A1)–(A2) 的低分支最大纠缠混合 X 态 $\\rho=\\widetilde X_n(\\gamma)$ 在所有第一位为零的比特串及 $1^n$ 处的对角元均为 $1/(N+1)$，其余对角元为零。位置 $(0^n,1^n)$ 和 $(1^n,0^n)$ 的矩阵元分别为 $\\gamma$ 和 $\\bar\\gamma$，其余非对角元均为零。\n\n以 $S_n(a,b,d)$ 表示式 (A11) 所猜想的形状。它在 $0^n$ 和 $1^n$ 处的对角元均为 $a/2$，其余第一位为零的比特串处为 $b/(N-1)$，其余第一位为一的比特串处为 $(1-a-b)/(N-1)$。位置 $(0^n,1^n)$ 和 $(1^n,0^n)$ 的矩阵元分别为 $d$ 和 $\\bar d$，其余非对角元均为零。参数满足\n$$\n0\\le a\\le 1,\\qquad 0\\le b\\le 1,\\qquad a+b\\le 1,\\qquad |d|\\le a/2.\n$$\n\n全可分态是 $n$ 个单量子位密度矩阵（迹为一的半正定厄米矩阵）的张量积的有限凸组合。对密度矩阵，令 $D(\\rho,\\sigma)=\\operatorname{Tr}((\\rho-\\sigma)^2)$，即式 (1) 的平方 Hilbert–Schmidt 距离。\n\n是否对每个满足上述条件的 $n$ 和 $\\gamma$，均存在满足这些限制的实数 $a,b$ 与复数 $d$，使得 $\\sigma=S_n(a,b,d)$ 是全可分态，并且对每个全可分态 $\\tau$ 均满足以下不等式？\n\n$$\nD(\\rho,\\sigma)\\le D(\\rho,\\tau)\n$$\n\n本题为附录 A 第 3 小节式 (A11) 猜想在低分支的限制。",
+      "title": "Consiglio–Apollaro–Wieśniak 关于低分支 X-MEMS 最近全可分态形状的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-214950-0E9D-ConsiglioApollaroWiesniakXMemsCssShapeLowBranch",
+  "review_scope": {
+    "boundary_cases": "For n = 2, N−1 is positive. The modulus bound includes both zero and the low-branch endpoint. The parameter inequalities also admit singular density matrices.",
+    "correspondence": {
+      "conclusion": "One fully separable matrix of the proposed form has distance no larger than every fully separable matrix on the same n-qubit system.",
+      "correspondence": "The frozen Lean definitions specify each matrix on binary basis words and use the real trace of the adjoint product, equal to the trace of the square for the Hermitian matrices compared here.",
+      "definitions": "Section II gives the squared distance and fully separable set. The manuscript uses the equivalent finite mixture of products of local density matrices and states the candidate entries from Eq. (A11).",
+      "hypotheses": "The assumptions n at least two, complex γ and its weak branch bound precede the existential candidate with real a and b, complex d and all printed positivity restrictions.",
+      "reviewer": "site-review-wQnKwN9u7uKP8N2leV6jSs_M3T6Tnu0MuAhceGKEbAw",
+      "scope": "The positive target is the complete low-branch restriction of the authors’ (A11) conjecture. The branch and global competitor set agree with the fixed TrureTuring claim.",
+      "source_statement": "Appendix A.3, p. 9, conjectures the form (A11) for the CSS of n-qubit X-MEMS. The manuscript restricts it to the closed low branch of Eqs. (A1)–(A2b), p. 8."
+    },
+    "dependencies": "The target imports Mathlib. The source correspondence uses finite spectra of local density matrices and Hermiticity for equality of the squared-distance definitions.",
+    "domains": "The qubit count is natural, γ and d are complex, and a and b are real. Basis indices are functions Fin n → Fin 2 and matrix entries are complex.",
+    "nonvacuity": "Each admitted qubit count allows γ = 0. The fully separable set contains tensor products of local states, including the maximally mixed state, which is also of the proposed shape.",
+    "preparer": "site-publication-de24aa94ff21da2294972040610fbf564c512c84",
+    "reviewer": "site-review-wQnKwN9u7uKP8N2leV6jSs_M3T6Tnu0MuAhceGKEbAw",
+    "source_sha256": "01b9a111d468fe8f5652937ed3b215576bc85a82d1fed66a4c8774382a1fcdfa",
+    "target_digest": "7064209654074196df5825375e096029ea1bcb9dddb5f8647b2a19948058ddf2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mirko Consiglio",
+      "Tony J. G. Apollaro",
+      "Marcin Wieśniak"
+    ],
+    "locator": "arXiv:2209.01430v2, Appendix A.3, p. 9, sentence immediately before Eq. (A11) and its parameter restrictions. The low branch is Eqs. (A1), (A2a)–(A2b), p. 8. Section II, p. 2, Eqs. (1)–(5), defines the distance and separability.",
+    "path": "README.md",
+    "prior_credit": "Consiglio, Apollaro and Wieśniak posed the CSS-shape conjecture in arXiv:2209.01430v2. The fixed TrureTuring declaration D5.S3.Quantum.Entanglement.GeometricMeasure.XMemsClosestSeparableShapeRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 refutes its full low-branch restriction using n = 3 and γ = 11/112. The refutation compares every fully separable matrix of the proposed shape with a strictly closer fully separable competitor.",
+    "revision": "de24aa94ff21da2294972040610fbf564c512c84",
+    "sha256": "01b9a111d468fe8f5652937ed3b215576bc85a82d1fed66a4c8774382a1fcdfa"
+  },
+  "source_digest": "01b9a111d468fe8f5652937ed3b215576bc85a82d1fed66a4c8774382a1fcdfa",
+  "sources": {
+    "README.md": {
+      "sha256": "01b9a111d468fe8f5652937ed3b215576bc85a82d1fed66a4c8774382a1fcdfa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\n/-- A one-qubit density matrix, represented in the C-star matrix order. -/\ndef xmemsLocalDensity :=\n  {rho : CStarMatrix (Fin 2) (Fin 2) ℂ // 0 ≤ rho ∧ Matrix.trace rho = 1}\n\n/-- Finite convex mixtures of products of one-qubit density matrices. -/\ndef xmemsFullySeparable {n : ℕ} (ρ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : Prop :=\n  ∃ (k : ℕ) (p : Fin k → ℝ) (σ : Fin k → Fin n → xmemsLocalDensity),\n    (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n      ∀ x y, ρ x y = ∑ j, (p j : ℂ) * ∏ v, (σ j v).val (x v) (y v)\n\n/-- Equation (A1) on the low branch of (A2), with the first qubit most significant. -/\nnoncomputable def xmemsLow (n : ℕ) (γ : ℂ) : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n  fun x y => if x = y then\n    if x = (fun _ => 1) ∨ (∃ k : Fin n, k.val = 0 ∧ x k = 0) then\n      1 / ((2 : ℂ) ^ (n - 1) + 1) else 0\n    else if x = (fun _ => 0) ∧ y = (fun _ => 1) then γ\n    else if x = (fun _ => 1) ∧ y = (fun _ => 0) then star γ else 0\n\n/-- The proposed form of the closest separable state in equation (A11). -/\nnoncomputable def xmemsCssShape (n : ℕ) (a b : ℝ) (d : ℂ) :\n    Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n  fun x y => if x = y then\n    if x = (fun _ => 0) ∨ x = (fun _ => 1) then (a / 2 : ℝ)\n    else if ∃ k : Fin n, k.val = 0 ∧ x k = 0 then\n      (b / ((2 : ℝ) ^ (n - 1) - 1) : ℝ)\n    else ((1 - a - b) / ((2 : ℝ) ^ (n - 1) - 1) : ℝ)\n    else if x = (fun _ => 0) ∧ y = (fun _ => 1) then d\n    else if x = (fun _ => 1) ∧ y = (fun _ => 0) then star d else 0\n\n/-- The parameters in (A11) satisfy the source's density-matrix restrictions. -/\ndef xmemsIsCssShape {n : ℕ} (σ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : Prop :=\n  ∃ (a b : ℝ) (d : ℂ), 0 ≤ a ∧ a ≤ 1 ∧ 0 ≤ b ∧ b ≤ 1 ∧\n    a + b ≤ 1 ∧ ‖d‖ ≤ a / 2 ∧ σ = xmemsCssShape n a b d\n\n/-- Squared Hilbert–Schmidt distance, as in equation (1) for density matrices. -/\nnoncomputable def xmemsHsSq {n : ℕ} (ρ σ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : ℝ :=\n  (Matrix.trace ((ρ - σ)ᴴ * (ρ - σ))).re\n\n/-- Every low-branch X-MEMS admits a closest fully separable state of form (A11). -/\ndef wishpool_target_prop : Prop := ∀ n : ℕ, 2 ≤ n → ∀ γ : ℂ,\n  ‖γ‖ ≤ 1 / ((2 : ℝ) ^ (n - 1) + 1) →\n  ∃ σ, xmemsFullySeparable σ ∧ xmemsIsCssShape σ ∧\n    ∀ τ, xmemsFullySeparable τ → xmemsHsSq (xmemsLow n γ) σ ≤ xmemsHsSq (xmemsLow n γ) τ\n",
+    "state": "preparing",
+    "target_digest": "7064209654074196df5825375e096029ea1bcb9dddb5f8647b2a19948058ddf2"
+  },
+  "target_id": "proposition"
+}
